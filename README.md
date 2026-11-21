@@ -364,7 +364,7 @@ Copyright (c) 2026 Rizqi Bagas Wicaksono
 **Rizqi Bagas Wicaksono**
 
 📧 Email: rizqibagaswicaksonoo@gmail.com  
-📱 Phone: +62 812-3456-7890  
+📱 Phone: -  
 🏫 NIM: 20240801187  
 🐙 GitHub: [@GaassXX](https://github.com/GaassXX)  
 
