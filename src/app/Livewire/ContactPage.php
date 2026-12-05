@@ -32,7 +32,7 @@ class ContactPage extends Component
         ]);
 
         $this->reset();
-        session()->flash('success', 'Pesan berhasil dikirim!');
+        session()->flash('success', __('Message sent successfully!'));
     }
 
     public function render()

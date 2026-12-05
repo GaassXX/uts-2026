@@ -1,19 +1,10 @@
 /** @type {import('tailwindcss').Config} */
-const colors = require("tailwindcss/colors");
 const defaultTheme = require("tailwindcss/defaultTheme");
-
-function withOpacityValue(variable) {
-    return ({ opacityValue }) => {
-        if (opacityValue === undefined) {
-            return `rgb(var(${variable}))`;
-        }
-        return `rgb(var(${variable}) / ${opacityValue})`;
-    };
-}
 
 export default {
     content: [
         "./resources/**/*.blade.php",
+        "./resources/**/*.js",
         "./app/Filament/**/*.php",
         "./resources/views/filament/**/*.blade.php",
         "./vendor/filament/**/*.blade.php",
@@ -21,57 +12,47 @@ export default {
     darkMode: "class",
     theme: {
         extend: {
+            fontFamily: {
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+                body: ['Inter', ...defaultTheme.fontFamily.sans],
+                heading: ['Inter', ...defaultTheme.fontFamily.sans],
+                handwriting: ['Caveat', 'cursive'],
+            },
             colors: {
-                'brand': {
-                    50: '#f0f4ff',
-                    100: '#e6ecff',
-                    200: '#c7d9ff',
-                    300: '#a8c5ff',
-                    400: '#7fa4ff',
-                    500: '#4f46e5',
-                    600: '#4338ca',
-                    700: '#3730a3',
-                    800: '#312e81',
-                    900: '#1e1b4b',
+                // Obsidian Deep Dark Canvas & Surfaces (ala faliq-portfolio)
+                canvas: '#07070a',
+                surface: {
+                    DEFAULT: '#0f0f15',
+                    subtle: '#12121a',
+                    card: '#14141c',
+                    hover: '#1a1a24',
+                    border: 'rgba(255, 255, 255, 0.08)',
+                    'border-hover': 'rgba(255, 255, 255, 0.16)',
                 },
+                // Refined, Elegant Accent
+                accent: {
+                    DEFAULT: '#6366f1', // Indigo/Violet
+                    hover: '#4f46e5',
+                    muted: 'rgba(99, 102, 241, 0.12)',
+                    light: '#a5b4fc',
+                },
+                handwritten: '#c4b5fd', // Soft lavender for Caveat notes
             },
             animation: {
-                'fade-in': 'fadeIn 0.5s ease-in-out',
-                'fade-up': 'fadeUp 0.6s ease-out',
-                'slide-in': 'slideIn 0.4s ease-out',
+                'marquee': 'marquee 25s linear infinite',
+                'marquee-reverse': 'marquee-reverse 25s linear infinite',
                 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                'glow': 'glow 2s ease-in-out infinite',
-                'float': 'float 6s ease-in-out infinite',
-                'bounce-slow': 'bounceSlow 2s ease-in-out infinite',
+                'spin-slow': 'spin 12s linear infinite',
             },
             keyframes: {
-                fadeIn: {
-                    '0%': { opacity: '0' },
-                    '100%': { opacity: '1' },
+                marquee: {
+                    '0%': { transform: 'translateX(0%)' },
+                    '100%': { transform: 'translateX(-50%)' },
                 },
-                fadeUp: {
-                    '0%': { opacity: '0', transform: 'translateY(10px)' },
-                    '100%': { opacity: '1', transform: 'translateY(0)' },
+                'marquee-reverse': {
+                    '0%': { transform: 'translateX(-50%)' },
+                    '100%': { transform: 'translateX(0%)' },
                 },
-                slideIn: {
-                    '0%': { opacity: '0', transform: 'translateX(-20px)' },
-                    '100%': { opacity: '1', transform: 'translateX(0)' },
-                },
-                glow: {
-                    '0%, 100%': { boxShadow: '0 0 20px rgba(79, 70, 229, 0.3)' },
-                    '50%': { boxShadow: '0 0 30px rgba(79, 70, 229, 0.5)' },
-                },
-                float: {
-                    '0%, 100%': { transform: 'translateY(0px)' },
-                    '50%': { transform: 'translateY(-10px)' },
-                },
-                bounceSlow: {
-                    '0%, 100%': { transform: 'translateY(0)' },
-                    '50%': { transform: 'translateY(-5px)' },
-                },
-            },
-            transitionTimingFunction: {
-                'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
             },
         },
     },
