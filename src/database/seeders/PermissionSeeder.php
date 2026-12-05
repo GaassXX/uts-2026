@@ -18,8 +18,10 @@ class PermissionSeeder extends Seeder
 
         $resources = [
             'user',
+            'role',
             'profile',
             'project',
+            'experience',
             'contact',
         ];
 

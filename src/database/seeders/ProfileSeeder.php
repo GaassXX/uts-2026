@@ -16,15 +16,22 @@ class ProfileSeeder extends Seeder
             ['id' => 1],
             [
                 'name' => 'Rizqi Bagas Wicaksono',
-                'tagline' => 'Web Developer',
+                'tagline' => 'Pengembang Full-Stack & Rekayasa AI',
                 'bio' => 'Seorang web developer yang passionate dalam membangun aplikasi web yang user-friendly dan scalable. Memiliki pengalaman dalam menggunakan Laravel, PHP, dan modern frontend technologies.',
-                'email' => 'rizqi@example.com',
-                'github' => 'https://github.com/GaassXX/dompetkuu-2026.git',
+                'email' => 'rizqibagaswicaksonoo@gmail.com',
+                'github' => 'https://github.com/GaassXX',
                 'linkedin' => 'https://linkedin.com',
+                'location' => 'Jakarta, Indonesia',
                 'years_experience' => 1,
                 'total_projects' => 5,
                 'availability' => 'Available for work',
-                'skills' => ['PHP', 'Laravel', 'Filament', 'HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'MySQL'],
+                'skills' => ['PHP', 'Laravel', 'Livewire', 'Filament', 'HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'MySQL', 'Docker'],
+                'skill_percentages' => [
+                    ['name' => 'PHP & Laravel', 'percentage' => 88],
+                    ['name' => 'Livewire & Filament', 'percentage' => 85],
+                    ['name' => 'Tailwind CSS & UI/UX', 'percentage' => 82],
+                    ['name' => 'MySQL / MariaDB', 'percentage' => 80],
+                ],
             ]
         );
     }
