@@ -1,6 +1,8 @@
 {
   "version": 2,
   "framework": null,
+  "installCommand": "echo 'Skipping npm install'",
+  "buildCommand": "echo 'Using prebuilt assets'",
   "outputDirectory": "public",
   "functions": {
     "api/index.php": {
