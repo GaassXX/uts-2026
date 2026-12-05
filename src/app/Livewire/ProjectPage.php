@@ -2,7 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Models\Project;
+use App\Support\PortfolioData;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -18,16 +18,7 @@ class ProjectPage extends Component
 
     public function render()
     {
-        $projects = Project::query()
-            ->when($this->search, fn($q) =>
-                $q->where('title', 'like', '%' . $this->search . '%')
-                  ->orWhere('description', 'like', '%' . $this->search . '%')
-            )
-            ->when($this->filterStatus, fn($q) =>
-                $q->where('status', $this->filterStatus)
-            )
-            ->latest()
-            ->paginate(9);
+        $projects = PortfolioData::paginateProjects($this->search, $this->filterStatus, 9);
 
         return view('livewire.project-page', compact('projects'))
             ->layout('layouts.app');

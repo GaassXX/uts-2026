@@ -41,7 +41,6 @@
   ],
   "env": {
     "APP_ENV": "production",
-    "APP_DEBUG": "false",
     "DEBUGBAR_ENABLED": "false",
     "APP_CONFIG_CACHE": "/tmp/bootstrap_cache/config.php",
     "APP_EVENTS_CACHE": "/tmp/bootstrap_cache/events.php",
